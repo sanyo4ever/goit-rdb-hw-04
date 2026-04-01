@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>goit-rdb-hw-04 report</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --panel: #fffdf8;
+      --text: #1f2430;
+      --muted: #5a6272;
+      --line: #d8d1c2;
+      --accent: #a63d40;
+      --accent-soft: #f3d9cf;
+      --mono: "SFMono-Regular", "Menlo", "Consolas", monospace;
+      --sans: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, #fff3da 0, transparent 30%),
+        linear-gradient(180deg, #f8f3e8 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: var(--sans);
+    }
+    main {
+      width: min(1320px, calc(100vw - 48px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 42px;
+    }
+    p.lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 36px rgba(41, 46, 60, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 28px;
+      color: var(--accent);
+    }
+    h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+    .meta {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #6a2729;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px;
+      background: #231f20;
+      color: #f8f2e8;
+      border-radius: 16px;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #e6e0d3;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f4efe4;
+    }
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1fr;
+    }
+    .note {
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: #fff7ec;
+      color: #5c4a2e;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>goit-rdb-hw-04</h1>
+    <p class="lead">Автоматично згенерований звіт по DDL, DML та складних SQL-запитах.</p>
+
+    <section id="p1_schema">
+      <div class="meta">Пункт 1</div>
+      <h2>Схема LibraryManagement</h2>
+      <h3>MySQL DDL</h3>
+      <pre><code>DROP DATABASE IF EXISTS `LibraryManagement`;
+CREATE DATABASE `LibraryManagement`;
+USE `LibraryManagement`;
+
+CREATE TABLE `authors` (
+    `author_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `author_name` VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE `genres` (
+    `genre_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `genre_name` VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE `books` (
+    `book_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `title` VARCHAR(255) NOT NULL,
+    `publication_year` YEAR NOT NULL,
+    `author_id` INT NOT NULL,
+    `genre_id` INT NOT NULL,
+    CONSTRAINT `fk_books_author`
+        FOREIGN KEY (`author_id`) REFERENCES `authors`(`author_id`),
+    CONSTRAINT `fk_books_genre`
+        FOREIGN KEY (`genre_id`) REFERENCES `genres`(`genre_id`)
+);
+
+CREATE TABLE `users` (
+    `user_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `username` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE `borrowed_books` (
+    `borrow_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `book_id` INT NOT NULL,
+    `user_id` INT NOT NULL,
+    `borrow_date` DATE NOT NULL,
+    `return_date` DATE,
+    CONSTRAINT `fk_borrowed_books_book`
+        FOREIGN KEY (`book_id`) REFERENCES `books`(`book_id`),
+    CONSTRAINT `fk_borrowed_books_user`
+        FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`)
+);</code></pre>
+      <h3>Створені таблиці у новій локальній БД</h3>
+      <h3>authors</h3><table><thead><tr><th>cid</th><th>name</th><th>type</th><th>notnull</th><th>dflt_value</th><th>pk</th></tr></thead><tbody><tr><td>0</td><td>author_id</td><td>INTEGER</td><td>0</td><td></td><td>1</td></tr><tr><td>1</td><td>author_name</td><td>TEXT</td><td>1</td><td></td><td>0</td></tr></tbody></table><h3>genres</h3><table><thead><tr><th>cid</th><th>name</th><th>type</th><th>notnull</th><th>dflt_value</th><th>pk</th></tr></thead><tbody><tr><td>0</td><td>genre_id</td><td>INTEGER</td><td>0</td><td></td><td>1</td></tr><tr><td>1</td><td>genre_name</td><td>TEXT</td><td>1</td><td></td><td>0</td></tr></tbody></table><h3>books</h3><table><thead><tr><th>cid</th><th>name</th><th>type</th><th>notnull</th><th>dflt_value</th><th>pk</th></tr></thead><tbody><tr><td>0</td><td>book_id</td><td>INTEGER</td><td>0</td><td></td><td>1</td></tr><tr><td>1</td><td>title</td><td>TEXT</td><td>1</td><td></td><td>0</td></tr><tr><td>2</td><td>publication_year</td><td>INTEGER</td><td>1</td><td></td><td>0</td></tr><tr><td>3</td><td>author_id</td><td>INTEGER</td><td>1</td><td></td><td>0</td></tr><tr><td>4</td><td>genre_id</td><td>INTEGER</td><td>1</td><td></td><td>0</td></tr></tbody></table><h3>users</h3><table><thead><tr><th>cid</th><th>name</th><th>type</th><th>notnull</th><th>dflt_value</th><th>pk</th></tr></thead><tbody><tr><td>0</td><td>user_id</td><td>INTEGER</td><td>0</td><td></td><td>1</td></tr><tr><td>1</td><td>username</td><td>TEXT</td><td>1</td><td></td><td>0</td></tr><tr><td>2</td><td>email</td><td>TEXT</td><td>1</td><td></td><td>0</td></tr></tbody></table><h3>borrowed_books</h3><table><thead><tr><th>cid</th><th>name</th><th>type</th><th>notnull</th><th>dflt_value</th><th>pk</th></tr></thead><tbody><tr><td>0</td><td>borrow_id</td><td>INTEGER</td><td>0</td><td></td><td>1</td></tr><tr><td>1</td><td>book_id</td><td>INTEGER</td><td>1</td><td></td><td>0</td></tr><tr><td>2</td><td>user_id</td><td>INTEGER</td><td>1</td><td></td><td>0</td></tr><tr><td>3</td><td>borrow_date</td><td>TEXT</td><td>1</td><td></td><td>0</td></tr><tr><td>4</td><td>return_date</td><td>TEXT</td><td>0</td><td></td><td>0</td></tr></tbody></table>
+    </section>
+
+    <section id="p2_seed">
+      <div class="meta">Пункт 2</div>
+      <h2>Тестові дані</h2>
+      <h3>MySQL DML</h3>
+      <pre><code>USE `LibraryManagement`;
+
+INSERT INTO `authors` (`author_name`)
+VALUES
+    (&#x27;J.K. Rowling&#x27;),
+    (&#x27;George Orwell&#x27;);
+
+INSERT INTO `genres` (`genre_name`)
+VALUES
+    (&#x27;Fantasy&#x27;),
+    (&#x27;Dystopian&#x27;);
+
+INSERT INTO `books` (`title`, `publication_year`, `author_id`, `genre_id`)
+VALUES
+    (&#x27;Harry Potter and the Philosopher&#x27;&#x27;s Stone&#x27;, 1997, 1, 1),
+    (&#x27;1984&#x27;, 1949, 2, 2);
+
+INSERT INTO `users` (`username`, `email`)
+VALUES
+    (&#x27;anna_reader&#x27;, &#x27;anna@example.com&#x27;),
+    (&#x27;oleh_reader&#x27;, &#x27;oleh@example.com&#x27;);
+
+INSERT INTO `borrowed_books` (`book_id`, `user_id`, `borrow_date`, `return_date`)
+VALUES
+    (1, 1, &#x27;2024-03-01&#x27;, &#x27;2024-03-15&#x27;),
+    (2, 2, &#x27;2024-03-03&#x27;, NULL);</code></pre>
+      <h3>Результат вставки тестових записів</h3>
+      <table><thead><tr><th>borrow_id</th><th>title</th><th>author_name</th><th>genre_name</th><th>username</th><th>borrow_date</th><th>return_date</th></tr></thead><tbody><tr><td>1</td><td>Harry Potter and the Philosopher&#x27;s Stone</td><td>J.K. Rowling</td><td>Fantasy</td><td>anna_reader</td><td>2024-03-01</td><td>2024-03-15</td></tr><tr><td>2</td><td>1984</td><td>George Orwell</td><td>Dystopian</td><td>oleh_reader</td><td>2024-03-03</td><td></td></tr></tbody></table>
+    </section>
+
+    <section id="p3_join">
+      <div class="meta">Пункт 3</div>
+      <h2>INNER JOIN для всіх таблиць з CSV</h2>
+      <pre><code>SELECT
+    od.id AS order_detail_id,
+    o.id AS order_id,
+    o.date AS order_date,
+    c.name AS customer_name,
+    p.name AS product_name,
+    cat.name AS category_name,
+    e.employee_id,
+    e.first_name,
+    e.last_name,
+    sh.name AS shipper_name,
+    s.name AS supplier_name,
+    od.quantity,
+    p.price
+FROM order_details AS od
+INNER JOIN orders AS o
+    ON od.order_id = o.id
+INNER JOIN customers AS c
+    ON o.customer_id = c.id
+INNER JOIN products AS p
+    ON od.product_id = p.id
+INNER JOIN categories AS cat
+    ON p.category_id = cat.id
+INNER JOIN employees AS e
+    ON o.employee_id = e.employee_id
+INNER JOIN shippers AS sh
+    ON o.shipper_id = sh.id
+INNER JOIN suppliers AS s
+    ON p.supplier_id = s.id;</code></pre>
+      <h3>Кількість рядків</h3>
+      <table><thead><tr><th>inner_join_count</th></tr></thead><tbody><tr><td>518</td></tr></tbody></table>
+      <h3>Перші 10 рядків результату</h3>
+      <table><thead><tr><th>order_detail_id</th><th>order_id</th><th>order_date</th><th>customer_name</th><th>product_name</th><th>category_name</th><th>employee_id</th><th>shipper_name</th><th>supplier_name</th><th>quantity</th><th>price</th></tr></thead><tbody><tr><td>1</td><td>10248</td><td>1996-07-04</td><td>Wilman Kala</td><td>Queso Cabrales</td><td>Dairy Products</td><td>5</td><td>Federal Shipping</td><td>Cooperativa de Quesos Las Cabras</td><td>12</td><td>21.0</td></tr><tr><td>2</td><td>10248</td><td>1996-07-04</td><td>Wilman Kala</td><td>Singaporean Hokkien Fried Mee</td><td>Grains/Cereals</td><td>5</td><td>Federal Shipping</td><td>Leka Trading</td><td>10</td><td>14.0</td></tr><tr><td>3</td><td>10248</td><td>1996-07-04</td><td>Wilman Kala</td><td>Mozzarella di Giovanni</td><td>Dairy Products</td><td>5</td><td>Federal Shipping</td><td>Formaggi Fortini s.r.l.</td><td>5</td><td>34.8</td></tr><tr><td>4</td><td>10249</td><td>1996-07-05</td><td>Tradicao Hipermercados</td><td>Tofu</td><td>Produce</td><td>6</td><td>Speedy Express</td><td>Mayumis</td><td>9</td><td>23.25</td></tr><tr><td>5</td><td>10249</td><td>1996-07-05</td><td>Tradicao Hipermercados</td><td>Manjimup Dried Apples</td><td>Produce</td><td>6</td><td>Speedy Express</td><td>Gday, Mate</td><td>40</td><td>53.0</td></tr><tr><td>6</td><td>10250</td><td>1996-07-08</td><td>Hanari Carnes</td><td>Jacks New England Clam Chowder</td><td>Seafood</td><td>4</td><td>United Package</td><td>New England Seafood Cannery</td><td>10</td><td>9.65</td></tr><tr><td>7</td><td>10250</td><td>1996-07-08</td><td>Hanari Carnes</td><td>Manjimup Dried Apples</td><td>Produce</td><td>4</td><td>United Package</td><td>Gday, Mate</td><td>35</td><td>53.0</td></tr><tr><td>8</td><td>10250</td><td>1996-07-08</td><td>Hanari Carnes</td><td>Louisiana Fiery Hot Pepper Sauce</td><td>Condiments</td><td>4</td><td>United Package</td><td>New Orleans Cajun Delights</td><td>15</td><td>21.05</td></tr><tr><td>9</td><td>10251</td><td>1996-07-08</td><td>Victuailles en stock</td><td>Gustafs Knackebrod</td><td>Grains/Cereals</td><td>3</td><td>Speedy Express</td><td>PB Knackebrod AB</td><td>6</td><td>21.0</td></tr><tr><td>10</td><td>10251</td><td>1996-07-08</td><td>Victuailles en stock</td><td>Ravioli Angelo</td><td>Grains/Cereals</td><td>3</td><td>Speedy Express</td><td>Pasta Buttini s.r.l.</td><td>15</td><td>19.5</td></tr></tbody></table>
+    </section>
+
+    <section id="p4_1_count">
+      <div class="meta">Пункт 4.1</div>
+      <h2>COUNT для базового INNER JOIN</h2>
+      <pre><code>SELECT COUNT(*) AS inner_join_count
+        FROM order_details AS od
+        INNER JOIN orders AS o ON od.order_id = o.id
+        INNER JOIN customers AS c ON o.customer_id = c.id
+        INNER JOIN products AS p ON od.product_id = p.id
+        INNER JOIN categories AS cat ON p.category_id = cat.id
+        INNER JOIN employees AS e ON o.employee_id = e.employee_id
+        INNER JOIN shippers AS sh ON o.shipper_id = sh.id
+        INNER JOIN suppliers AS s ON p.supplier_id = s.id;</code></pre>
+      <table><thead><tr><th>inner_join_count</th></tr></thead><tbody><tr><td>518</td></tr></tbody></table>
+    </section>
+
+    <section id="p4_2_outer_joins">
+      <div class="meta">Пункт 4.2</div>
+      <h2>Порівняння INNER, LEFT та RIGHT JOIN</h2>
+      <h3>LEFT JOIN для customers</h3>
+      <pre><code>SELECT COUNT(*) AS left_join_count
+        FROM order_details AS od
+        INNER JOIN orders AS o ON od.order_id = o.id
+        LEFT JOIN customers AS c ON o.customer_id = c.id
+        INNER JOIN products AS p ON od.product_id = p.id
+        INNER JOIN categories AS cat ON p.category_id = cat.id
+        INNER JOIN employees AS e ON o.employee_id = e.employee_id
+        INNER JOIN shippers AS sh ON o.shipper_id = sh.id
+        INNER JOIN suppliers AS s ON p.supplier_id = s.id;</code></pre>
+      <table><thead><tr><th>left_join_count</th></tr></thead><tbody><tr><td>518</td></tr></tbody></table>
+      <h3>RIGHT JOIN для customers</h3>
+      <pre><code>SELECT COUNT(*) AS right_join_count
+        FROM order_details AS od
+        INNER JOIN orders AS o ON od.order_id = o.id
+        INNER JOIN products AS p ON od.product_id = p.id
+        INNER JOIN categories AS cat ON p.category_id = cat.id
+        INNER JOIN employees AS e ON o.employee_id = e.employee_id
+        INNER JOIN shippers AS sh ON o.shipper_id = sh.id
+        INNER JOIN suppliers AS s ON p.supplier_id = s.id
+        RIGHT JOIN customers AS c ON o.customer_id = c.id;</code></pre>
+      <table><thead><tr><th>right_join_count</th></tr></thead><tbody><tr><td>535</td></tr></tbody></table>
+      <p class="note">LEFT JOIN не змінює кількість рядків, бо для кожного замовлення покупець існує. RIGHT JOIN додає покупців без замовлень, тому рядків стає більше.</p>
+    </section>
+
+    <section id="p4_3_filtered">
+      <div class="meta">Пункт 4.3</div>
+      <h2>Фільтрація за employee_id</h2>
+      <pre><code>SELECT
+            od.id AS order_detail_id,
+            o.id AS order_id,
+            cat.name AS category_name,
+            e.employee_id,
+            od.quantity,
+            p.name AS product_name
+        FROM order_details AS od
+        INNER JOIN orders AS o ON od.order_id = o.id
+        INNER JOIN customers AS c ON o.customer_id = c.id
+        INNER JOIN products AS p ON od.product_id = p.id
+        INNER JOIN categories AS cat ON p.category_id = cat.id
+        INNER JOIN employees AS e ON o.employee_id = e.employee_id
+        INNER JOIN shippers AS sh ON o.shipper_id = sh.id
+        INNER JOIN suppliers AS s ON p.supplier_id = s.id
+        WHERE e.employee_id &gt; 3 AND e.employee_id &lt;= 10
+        LIMIT 10;</code></pre>
+      <h3>Кількість рядків після фільтрації</h3>
+      <table><thead><tr><th>filtered_join_count</th></tr></thead><tbody><tr><td>317</td></tr></tbody></table>
+      <h3>Перші 10 рядків</h3>
+      <table><thead><tr><th>order_detail_id</th><th>order_id</th><th>category_name</th><th>employee_id</th><th>quantity</th><th>product_name</th></tr></thead><tbody><tr><td>1</td><td>10248</td><td>Dairy Products</td><td>5</td><td>12</td><td>Queso Cabrales</td></tr><tr><td>2</td><td>10248</td><td>Grains/Cereals</td><td>5</td><td>10</td><td>Singaporean Hokkien Fried Mee</td></tr><tr><td>3</td><td>10248</td><td>Dairy Products</td><td>5</td><td>5</td><td>Mozzarella di Giovanni</td></tr><tr><td>4</td><td>10249</td><td>Produce</td><td>6</td><td>9</td><td>Tofu</td></tr><tr><td>5</td><td>10249</td><td>Produce</td><td>6</td><td>40</td><td>Manjimup Dried Apples</td></tr><tr><td>6</td><td>10250</td><td>Seafood</td><td>4</td><td>10</td><td>Jacks New England Clam Chowder</td></tr><tr><td>7</td><td>10250</td><td>Produce</td><td>4</td><td>35</td><td>Manjimup Dried Apples</td></tr><tr><td>8</td><td>10250</td><td>Condiments</td><td>4</td><td>15</td><td>Louisiana Fiery Hot Pepper Sauce</td></tr><tr><td>12</td><td>10252</td><td>Confections</td><td>4</td><td>40</td><td>Sir Rodneys Marmalade</td></tr><tr><td>13</td><td>10252</td><td>Dairy Products</td><td>4</td><td>25</td><td>Geitost</td></tr></tbody></table>
+    </section>
+
+    <section id="p4_4_grouped">
+      <div class="meta">Пункт 4.4</div>
+      <h2>Групування за категорією</h2>
+      <pre><code>SELECT
+            cat.name AS category_name,
+            COUNT(*) AS row_count,
+            AVG(od.quantity) AS average_quantity
+        FROM order_details AS od
+        INNER JOIN orders AS o ON od.order_id = o.id
+        INNER JOIN customers AS c ON o.customer_id = c.id
+        INNER JOIN products AS p ON od.product_id = p.id
+        INNER JOIN categories AS cat ON p.category_id = cat.id
+        INNER JOIN employees AS e ON o.employee_id = e.employee_id
+        INNER JOIN shippers AS sh ON o.shipper_id = sh.id
+        INNER JOIN suppliers AS s ON p.supplier_id = s.id
+        WHERE e.employee_id &gt; 3 AND e.employee_id &lt;= 10
+        GROUP BY cat.name
+        ORDER BY cat.name;</code></pre>
+      <table><thead><tr><th>category_name</th><th>row_count</th><th>average_quantity</th></tr></thead><tbody><tr><td>Beverages</td><td>62</td><td>25.129032258064516</td></tr><tr><td>Condiments</td><td>30</td><td>26.9</td></tr><tr><td>Confections</td><td>51</td><td>23.862745098039216</td></tr><tr><td>Dairy Products</td><td>58</td><td>27.46551724137931</td></tr><tr><td>Grains/Cereals</td><td>24</td><td>20.708333333333332</td></tr><tr><td>Meat/Poultry</td><td>31</td><td>21.580645161290324</td></tr><tr><td>Produce</td><td>21</td><td>25.238095238095237</td></tr><tr><td>Seafood</td><td>40</td><td>22.7</td></tr></tbody></table>
+    </section>
+
+    <section id="p4_5_7_final">
+      <div class="meta">Пункти 4.5-4.7</div>
+      <h2>HAVING, ORDER BY, LIMIT, OFFSET</h2>
+      <pre><code>SELECT
+            cat.name AS category_name,
+            COUNT(*) AS row_count,
+            AVG(od.quantity) AS average_quantity
+        FROM order_details AS od
+        INNER JOIN orders AS o ON od.order_id = o.id
+        INNER JOIN customers AS c ON o.customer_id = c.id
+        INNER JOIN products AS p ON od.product_id = p.id
+        INNER JOIN categories AS cat ON p.category_id = cat.id
+        INNER JOIN employees AS e ON o.employee_id = e.employee_id
+        INNER JOIN shippers AS sh ON o.shipper_id = sh.id
+        INNER JOIN suppliers AS s ON p.supplier_id = s.id
+        WHERE e.employee_id &gt; 3 AND e.employee_id &lt;= 10
+        GROUP BY cat.name
+        HAVING AVG(od.quantity) &gt; 21
+        ORDER BY row_count DESC
+        LIMIT 4 OFFSET 1;</code></pre>
+      <table><thead><tr><th>category_name</th><th>row_count</th><th>average_quantity</th></tr></thead><tbody><tr><td>Dairy Products</td><td>58</td><td>27.46551724137931</td></tr><tr><td>Confections</td><td>51</td><td>23.862745098039216</td></tr><tr><td>Seafood</td><td>40</td><td>22.7</td></tr><tr><td>Meat/Poultry</td><td>31</td><td>21.580645161290324</td></tr></tbody></table>
+    </section>
+  </main>
+</body>
+</html>
